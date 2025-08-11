@@ -1,14 +1,23 @@
 import { IMG_CDN_URL, PlaceHold_URL } from "../utils/constants";
+import { useNavigate } from "react-router-dom";
 
 const MovieCard = ({ movie }) => {
+  const navigate = useNavigate();
   if (!movie) return null;
 
   const imageUrl = movie.poster_path
     ? `${IMG_CDN_URL}${movie.poster_path}`
     : PlaceHold_URL;
 
+  const handleMovieClick = () => {
+    navigate(`/movie/${movie.id}`);
+  };
+
   return (
-    <div className="flex-shrink-0 w-36 md:w-48 cursor-pointer group">
+    <div
+      className="flex-shrink-0 w-36 md:w-48 cursor-pointer group"
+      onClick={handleMovieClick}
+    >
       <div className="relative overflow-hidden rounded">
         <img
           src={imageUrl}

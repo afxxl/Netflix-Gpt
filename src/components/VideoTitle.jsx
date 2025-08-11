@@ -1,4 +1,9 @@
+import { useNavigate } from "react-router-dom";
+import { useMovieContext } from "../utils/MovieContext";
+
 const VideoTitle = ({ title, overview }) => {
+  const navigate = useNavigate();
+  const { nowPlaying } = useMovieContext();
   return (
     <div className="absolute top-0 left-0 w-full h-screen sm:h-[56.25vw] max-h-[800px] flex items-center z-20">
       <div className="w-full px-4 sm:px-6 md:px-12 lg:px-16 xl:px-24 pt-20 sm:pt-24 md:pt-0">
@@ -12,7 +17,10 @@ const VideoTitle = ({ title, overview }) => {
           </p>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
-            <button className="group flex items-center justify-center space-x-2 sm:space-x-3 bg-white hover:bg-white/90 text-black py-2 sm:py-3 md:py-4 px-6 sm:px-8 md:px-12 text-sm sm:text-base md:text-lg lg:text-xl font-bold rounded hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl min-w-[120px] sm:min-w-[140px]">
+            <button
+              className="group flex items-center justify-center space-x-2 sm:space-x-3 bg-white hover:bg-white/90 text-black py-2 sm:py-3 md:py-4 px-6 sm:px-8 md:px-12 text-sm sm:text-base md:text-lg lg:text-xl font-bold rounded hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl min-w-[120px] sm:min-w-[140px]"
+              onClick={() => navigate(`/watch/${nowPlaying.mainMovie?.id}`)}
+            >
               <svg
                 className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 fill-current group-hover:scale-110 transition-transform duration-200"
                 viewBox="0 0 24 24"

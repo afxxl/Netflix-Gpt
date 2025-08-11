@@ -2,10 +2,12 @@ import { Logo_url } from "../utils/constants";
 import UserContext from "../utils/UserContext";
 import { useContext, useState } from "react";
 import { User_Avatar } from "../utils/constants";
+import { useNavigate } from "react-router-dom";
 
 const Header = () => {
   const { user, logoutUser } = useContext(UserContext);
   const [showDropdown, setShowDropdown] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <header className="bg-gradient-to-b from-black via-black/80 to-transparent text-white fixed top-0 left-0 w-full z-50 transition-all duration-300">
@@ -15,16 +17,17 @@ const Header = () => {
             className="w-20 sm:w-24 md:w-32 lg:w-40 object-contain cursor-pointer hover:scale-105 transition-transform duration-200"
             src={Logo_url}
             alt="Netflix"
+            onClick={() => navigate("/browse")}
           />
         </div>
 
         <nav className="hidden lg:flex items-center space-x-8 text-sm font-medium">
-          <a
-            href="#"
+          <button
+            onClick={() => navigate("/browse")}
             className="hover:text-gray-300 transition-colors duration-200"
           >
             Home
-          </a>
+          </button>
           <a
             href="#"
             className="hover:text-gray-300 transition-colors duration-200"
@@ -43,12 +46,12 @@ const Header = () => {
           >
             New & Popular
           </a>
-          <a
-            href="#"
+          <button
+            onClick={() => navigate("/watchlist")}
             className="hover:text-gray-300 transition-colors duration-200"
           >
             My List
-          </a>
+          </button>
         </nav>
 
         {user && user?.isLoggedIn && (
