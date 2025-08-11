@@ -16,6 +16,10 @@
 - Implemented Sign out
 - Update Profile
 - Fetch from TMDB Movies
+- Build Secondary Compoenent
+- Build Movie list
+- Created different just one custom hook for all movie list(popular,nowPlaying etc...)
+- TMDB Image CDN
 
 # Features
 

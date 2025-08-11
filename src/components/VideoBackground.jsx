@@ -1,7 +1,7 @@
-import { useMovies } from "../utils/MovieContext";
+import { useMovieContext } from "../utils/MovieContext";
 
 const VideoBackground = () => {
-  const { nowPlaying } = useMovies();
+  const { nowPlaying } = useMovieContext();
   const { mainMovieTrailer, loading } = nowPlaying;
 
   if (loading || !mainMovieTrailer) {

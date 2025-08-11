@@ -7,7 +7,9 @@ const Browse = () => {
     <div className="min-h-screen bg-black">
       <Header />
       <MainContainer />
-      <SecondaryContainer />
+      <div className="relative z-20 -mt-20 md:-mt-32">
+        <SecondaryContainer />
+      </div>
     </div>
   );
 };

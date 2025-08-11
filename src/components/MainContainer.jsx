@@ -1,9 +1,9 @@
-import { useMovies } from "../utils/MovieContext.jsx";
+import { useMovieContext } from "../utils/MovieContext.jsx";
 import VideoBackground from "./VideoBackground.jsx";
 import VideoTitle from "./VideoTitle.jsx";
 
 const MainContainer = () => {
-  const { nowPlaying } = useMovies();
+  const { nowPlaying } = useMovieContext();
 
   if (nowPlaying.loading) {
     return (
@@ -21,7 +21,8 @@ const MainContainer = () => {
   if (
     nowPlaying.error ||
     !nowPlaying.movies ||
-    nowPlaying.movies.length === 0
+    nowPlaying.movies.length === 0 ||
+    !nowPlaying.mainMovie
   ) {
     return (
       <div className="h-screen bg-black flex items-center justify-center">
@@ -36,14 +37,12 @@ const MainContainer = () => {
     );
   }
 
-  const mainMovie = nowPlaying.movies[0];
-  const { title, overview } = mainMovie;
+  const { title, overview } = nowPlaying.mainMovie;
 
   return (
     <div className="relative w-full">
       <VideoTitle title={title} overview={overview} />
       <VideoBackground />
-      {/* Fade overlay at bottom */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black via-black/50 to-transparent z-10"></div>
     </div>
   );

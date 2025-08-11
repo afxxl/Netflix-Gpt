@@ -15,3 +15,6 @@ export const API_OPTIONS = {
       "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI1MzNlOGJkODRiZTE1MTY4YTUzNjhjNWIxYjM1MTE5NyIsIm5iZiI6MTc0MjIzODY1MS43Niwic3ViIjoiNjdkODczYmI4MTRmNjc3MDYzZjE1OTliIiwic2NvcGVzIjpbImFwaV9yZWFkIl0sInZlcnNpb24iOjF9.DkBaMygjtBCgEL6PCCLRnAQc8PoP9St84PwZxwmfKbE",
   },
 };
+
+export const IMG_CDN_URL = "https://image.tmdb.org/t/p/w500/";
+export const PlaceHold_URL = "https://placehold.co/300x450";
